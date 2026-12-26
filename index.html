@@ -1,16 +1,278 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Myrgic Isles</title>
+<meta name="description" content="Ten islands in one sea, and room for yours. Fish, sail, keep critters and have friends over. Free, in your browser.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://isles.myrgic.com/">
+<link rel="icon" href="play/icon-192.png"><link rel="apple-touch-icon" href="play/icon-touch.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://isles.myrgic.com/"><meta property="og:title" content="Myrgic Isles"><meta property="og:description" content="Ten islands in one sea, and room for yours. Free, in your browser."><meta property="og:image" content="https://isles.myrgic.com/media/hero-eve.webp"><meta name="twitter:card" content="summary_large_image">
+<script>/* a link to a friend's isles belongs to the game */if(/^#visit=/.test(location.hash))location.replace("play/"+location.hash)</script>
+<meta name="theme-color" content="#0b7391">
 <style>
-:root { color-scheme: light dark; }
-body { font: 18px/1.5 system-ui, sans-serif; max-width: 32em; margin: 20vh auto 0; padding: 0 1.25em; }
+@font-face{font-family:Isles;font-weight:500;font-display:swap;src:url(media/isles-500.woff2) format("woff2")}
+@font-face{font-family:Isles;font-weight:800;font-display:swap;src:url(media/isles-800.woff2) format("woff2")}
+:root{color-scheme:light;--ink:#173349;--sun:#ffc62e;--shallow:#0b7391;--mid:#0c587c;--deep:#0c2f52;--floor:#0a1d38;--foam:#eef7fb;--pale:#cfe9f2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--floor);color:#fff;font:500 17px/1.6 Isles,ui-rounded,"Nunito","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;width:100%;height:auto}
+h1,h2,h3,p,dl,dd,ul,figure{margin:0}
+h2{font-size:clamp(32px,4.6vw,50px);line-height:1.08;font-weight:800;text-wrap:balance}
+h3{font-size:23px;line-height:1.2;font-weight:800}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:4px solid #8af0ff;outline-offset:4px}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.play{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:10px 34px;border-radius:99px;background:var(--sun);color:var(--ink);font-weight:800;font-size:21px;text-decoration:none;box-shadow:0 5px 0 #17334970;transition:translate .12s,box-shadow .12s}
+.play:hover{background:#ffd35c}.play:active{translate:0 4px;box-shadow:0 1px 0 #17334970}
+.play.small{min-height:46px;padding:6px 24px;font-size:17px}
+
+/* the harbour, at your hour */
+.hero{position:relative;height:clamp(600px,100svh,1000px);overflow:hidden;background:#ff9a5c;display:flex;flex-direction:column}
+.hero .view{position:absolute;inset:0}.hero .view img{width:100%;height:100%;object-fit:cover;object-position:70% 82%}
+.hero>*:not(.view){position:relative}
+nav{display:flex;align-items:center;gap:26px;padding-top:18px;font-weight:800}
+nav a:not(.play){text-decoration:none;padding:10px 0;text-shadow:0 1px 0 #173349cc,0 0 10px #173349b0}nav a:not(.play):hover{text-decoration:underline}
+nav .play{margin-left:auto}
+.lead{margin-top:clamp(12px,5vh,60px)}
+.logo{width:clamp(226px,37vw,500px);margin-left:-8px;line-height:0;filter:drop-shadow(0 6px 0 #17334950)}
+.lead p{max-width:19em;text-wrap:balance;margin:26px 0 24px;font-size:clamp(19px,1.9vw,24px);line-height:1.4;font-weight:800;text-shadow:0 1px 0 #173349,0 0 12px #173349cc,0 0 3px #173349}
+.hours{margin-top:auto;padding-bottom:78px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.hours p{font-weight:800;text-shadow:0 1px 0 #173349,0 0 10px #173349}
+.seg{display:flex;background:#173349d9;border-radius:99px;padding:4px}
+.seg button{font:inherit;font-weight:800;font-size:15px;color:#fff;background:none;border:0;border-radius:99px;min-height:44px;padding:4px 16px;cursor:pointer}
+.seg button:hover{background:#ffffff24}.seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.surf{position:absolute!important;left:0;right:0;bottom:-1px;height:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='34'%3E%3Cpath d='M0 18Q36 -8 72 18T144 18V34H0Z' fill='%230b7391'/%3E%3C/svg%3E") 0 0/144px 34px}
+
+/* from here on down it gets deeper */
+main{background:linear-gradient(var(--shallow),var(--mid) 30%,var(--deep) 68%,var(--floor))}
+section{padding-block:clamp(38px,4.8vw,70px)}main{padding-block:clamp(20px,3vw,44px)}
+.intro{max-width:36em;margin:16px 0 40px;font-size:19px;color:#e8f6fb}
+
+.chart{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center}
+.sea{position:relative;aspect-ratio:2000/1740;border-radius:32px;background:#12a3bf radial-gradient(#4fd0dc 0 14%,#17aac6 48%,#0f8db3);box-shadow:0 8px 0 #17334950;overflow:hidden}
+.sea svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.layer{position:absolute;inset:0;transform-origin:50% 47%;transition:transform .9s cubic-bezier(.3,0,.1,1)}
+.far .layer{transform:translateY(.6%) scale(.505)}
+.sea .no{width:17%;font-size:0;visibility:hidden;opacity:0;transition:opacity .4s .4s}
+.sea .no b{position:absolute;inset:14%;display:grid;place-items:center;border-radius:50%;border:3px dashed #ffffffb8;color:#fff;font:800 27px/1 Isles,sans-serif;text-shadow:0 1px 0 #17334980}
+.sea .no:hover b{background:#ffffff38}.sea .no svg{display:none}
+.far .no{visibility:visible;opacity:1}.sea .no[aria-pressed=true]{box-shadow:none}.sea .no[aria-pressed=true] b{border:0;place-items:end center;translate:0 34%;z-index:1}.sea .no[aria-pressed=true] b i{background:var(--sun);color:var(--ink);text-shadow:none;border-radius:99px;padding:5px 14px;font-style:normal}
+.sea .no[aria-pressed=true] svg{display:block;animation:rise .5s cubic-bezier(.2,1.5,.5,1)}.no i{font-style:normal}
+@keyframes rise{from{transform:scale(0)}}
+.far .pin span{opacity:0}.pin span{transition:opacity .3s}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:20px}
+.sea button{position:absolute;translate:-50% -50%;width:15.5%;aspect-ratio:1;border:0;background:none;border-radius:50%;cursor:pointer;color:var(--ink);font:800 16px/1.1 Isles,sans-serif;padding:0}
+.sea button span{position:absolute;left:50%;top:100%;translate:-50% -10%;white-space:nowrap;background:#fff;border-radius:99px;padding:5px 12px;box-shadow:0 3px 0 #17334930}
+.sea button:hover span{background:var(--foam)}
+.sea button[aria-pressed=true]{box-shadow:0 0 0 4px var(--sun)}.sea button[aria-pressed=true] span{background:var(--sun)}
+.about{background:#fff;color:var(--ink);border-radius:32px;overflow:hidden;box-shadow:0 8px 0 #17334950}
+.about img{aspect-ratio:16/10;object-fit:cover}.about div{padding:20px 26px 28px;min-height:224px}.about p{margin-top:8px}
+
+.film{margin-top:36px}
+.film video{border-radius:32px;aspect-ratio:16/9;object-fit:cover;box-shadow:0 8px 0 #0a1d3870;background:#0a1d38}
+.film figcaption{display:flex;align-items:flex-start;justify-content:space-between;gap:18px 40px;margin-top:26px}
+.film p{max-width:38em;color:#e8f6fb}.film p+p{margin-top:12px}
+.snd{flex:none;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 22px 6px 18px;border:0;border-radius:99px;background:#fff;color:var(--ink);font:800 16px/1.2 Isles,sans-serif;cursor:pointer;box-shadow:0 4px 0 #0a1d3870}
+.snd:hover{background:var(--foam)}.snd[aria-pressed=true]{background:var(--sun)}.snd svg{width:22px;height:22px;flex:none}
+.snd .on,.snd[aria-pressed=true] .off{display:none}.snd[aria-pressed=true] .on{display:inline}
+.does{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(20px,3vw,40px);margin-top:44px}
+.does img,.does video{border-radius:26px;aspect-ratio:16/9;object-fit:cover;box-shadow:0 6px 0 #0a1d3870;margin-bottom:18px}
+.does p{margin-top:6px;color:#e2f2f8;max-width:34em}
+.rest{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:20px 40px}
+.rest ul{padding:0;list-style:none;columns:2;column-gap:40px}.rest li{break-inside:avoid;padding:0 0 14px}
+
+.duo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.duo.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.duo+.duo,.film+.duo{margin-top:clamp(44px,6vw,84px)}.duo .snd{margin-top:22px}
+.duo img,.duo video{border-radius:32px;box-shadow:0 8px 0 #0a1d3870}.duo p{margin-top:16px;color:#e2f2f8}.duo .fine{font-size:15.5px;color:var(--pale)}
+
+.folk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px;margin-top:36px;padding:0;list-style:none}
+.folk img{border-radius:24px;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%}.folk h3{margin:14px 0 4px;font-size:20px}.folk p{font-size:15.5px;line-height:1.45;color:#dcecf6;overflow-wrap:anywhere}
+
+.know{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(24px,4vw,56px);margin-top:36px}
+.know dt{font-weight:800;font-size:20px;margin-bottom:4px}.know dd{color:#d5e6f2}
+.newsh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 30px}.newsh p{color:var(--pale)}
+#items{list-style:none;padding:0;margin-top:30px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}#items li{background:#fff;color:var(--ink);border-radius:26px;overflow:hidden;box-shadow:0 6px 0 #17334950}#items img{aspect-ratio:16/9;object-fit:cover;background:#12a3bf}#items div{padding:16px 20px 22px}#items time{font-size:14.5px;color:#4b6a7f;font-weight:800}#items h3{font-size:20px;margin:4px 0 6px;text-wrap:balance}#items p{font-size:15.5px;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+#items li:first-child{grid-column:span 2;grid-row:span 2}#items li:first-child h3{font-size:28px}#items li:first-child p{font-size:17px;-webkit-line-clamp:7}
+
+.floor{position:relative;overflow:hidden;background:var(--floor)}
+.floor img{width:128%;max-width:none;height:clamp(440px,52vw,680px);object-fit:cover;object-position:50% 50%;-webkit-mask:linear-gradient(#0000,#000 34%);mask:linear-gradient(#0000,#000 34%)}
+.floor .wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:22px}
+.floor h2{text-shadow:0 2px 0 #0a1d38,0 0 18px #0a1d38;max-width:11em}
+footer{background:var(--floor);padding:28px 0 40px;color:#c4d8e6;font-size:15.5px}
+footer .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 28px}footer p{margin-right:auto}footer a{padding:6px 0}
+
+.calm .snd{display:none}
+@media(max-width:1020px){.folk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:6px 20px 14px;scroll-padding:20px}.folk li{flex:0 0 200px;scroll-snap-align:start}.know{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1020px){#items{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:860px){.chart,.duo,.duo.flip{grid-template-columns:minmax(0,1fr)}.duo.flip img,.duo.flip video{order:-1}.film figcaption{flex-direction:column}.about div{min-height:0}.rest{grid-template-columns:minmax(0,1fr)}nav{gap:18px}nav a:not(.play){display:none}nav::before{content:"";flex:1}}
+@media(max-width:600px){#items{grid-template-columns:minmax(0,1fr)}#items li:first-child{grid-column:auto}#items li:nth-child(n+4){display:none}.wrap{width:calc(100% - 32px)}.does,.know{grid-template-columns:minmax(0,1fr)}.rest ul{columns:1}
+.hero{height:clamp(620px,100svh,860px)}.hero .view img{object-position:50% 100%}nav{position:absolute!important;right:16px;top:0}.lead{margin-top:26px}.lead p{margin:18px 0;max-width:17em}.hours{padding-bottom:50px}.hours p{display:none}.seg{width:100%}.seg button{flex:1;padding:4px 2px}
+.sea{margin-inline:-8px;border-radius:24px}.sea button{font-size:13px}.sea button span{padding:4px 8px}#pin-gold span{translate:-72% -10%}#pin-marsh span{translate:-38% -10%}#pin-frost span{left:0;translate:-15% -10%}.folk{margin-inline:-16px;padding-inline:16px;scroll-padding:16px}footer p{width:100%}#pin-high span{left:100%;translate:-82% -10%}
+.floor .wrap{justify-content:flex-end;padding-bottom:34px}.floor img{object-position:46% 0;height:600px}.film video,.duo img,.duo video{border-radius:22px}.film{margin-top:26px}.sea .no b{font-size:23px;border-width:2px;inset:8%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play,.layer,.sea .no,.pin span{transition:none}.sea .no[aria-pressed=true] svg{animation:none}}
 </style>
 </head>
 <body>
-<h1>Myrgic Isles</h1>
-<p>Opening soon. Until then the game is at <a href="https://myrgic.com/isles/">myrgic.com/isles</a>.</p>
+<header class="hero">
+  <picture class="view"><source id="tall" media="(max-aspect-ratio:4/5)" srcset="media/tall-eve.webp"><img id="view" src="media/hero-eve.webp" alt="Hearth Isle from the water: two wooden houses, a string of lights, a camper van, and a sailing ship at the landing stage"></picture>
+  <nav class="wrap" aria-label="On this page"><a href="#news">News</a><a href="#map">The map</a><a href="#make">Your island</a><a href="#friends">Friends over</a><a href="#do">Things to do</a><a href="#who">Who lives here</a><a href="#know">Before you play</a><a class="play small" href="play/">Play</a></nav>
+  <div class="wrap lead">
+    <h1 class="logo"><img src="media/logo.svg" width="418" height="208" alt="Myrgic Isles"></h1>
+    <p>Ten islands in one sea, and room for yours. Fish, sail, keep critters, have friends over. Nothing hurries you.</p>
+    <a class="play" href="play/">Play now</a>
+  </div>
+  <div class="wrap hours"><div class="seg" role="group" aria-label="Time of day in the picture"><button id="h-day" data-h="day">Day</button><button id="h-eve" data-h="eve" aria-pressed="true">Evening</button><button id="h-dusk" data-h="dusk">Dusk</button><button id="h-night" data-h="night">Night</button></div><p>The hour on the isles is the hour where you are.</p></div>
+  <div class="surf"></div>
+</header>
+<main>
+<section id="news" class="wrap" aria-labelledby="newsh">
+  <div class="newsh"><h2 id="newsh">News from the isles</h2><p><b>Version <span id="ver"></span></b> is what you play</p></div>
+  <ul id="items"></ul>
+</section>
+<section id="arrive" class="wrap">
+  <h2>You come in on a dragon</h2>
+  <figure class="film"><video id="f-arrive" muted loop playsinline preload="none" width="1120" height="630" poster="media/arrive.webp" src="media/arrive.mp4" aria-label="A dragon with somebody on her back flies over a snowy island and a glowing reef at sunset, and lands among the houses of Hearth Isle"></video><figcaption><div><p>She takes the long way round, over six of the islands, and sets you down on Hearth Isle, where the fire is lit and your first evening begins. A card in the corner says what you could do next, for as long as you want one.</p><p>She lives on Ember Rock. Find her again, make friends, and she’ll come when you call and carry you anywhere.</p></div><button class="snd" data-for="arrive" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500Z" fill="currentColor"/><path d="M15.500 9.200a4 4 0 0 1 0 5.600M18.200 6.500a8 8 0 0 1 0 11"/></svg><span class="off">Play it with sound</span><span class="on">Turn the sound off</span></button></figcaption></figure>
+</section>
+
+<section id="map" class="wrap">
+  <h2>Ten islands, and a lot of open water</h2>
+  <p class="intro">Take the rowboat or the ship, or have the ferry carry you to any island you’ve been to before. Each has its own fish and its own visitors. Around them lie forty-two numbered places, each in sight of the next, waiting for somebody to put an island there.</p>
+  <div class="chart">
+    <div><div class="sea" id="sea"><div class="layer"><svg viewBox="-1000 -860 2000 1740" aria-hidden="true"><path d="M202 0L204 27L199 53L187 78L171 99L153 118L134 134L114 149L93 160L70 168L46 172L23 171L0 168L-21 163L-42 158L-63 153L-85 147L-107 140L-128 128L-146 112L-158 91L-166 69L-170 45L-171 23L-172 0L-174 -23L-175 -47L-175 -72L-170 -98L-159 -122L-143 -143L-122 -158L-98 -170L-73 -177L-49 -181L-24 -183L-0 -181L23 -176L45 -167L64 -153L80 -138L93 -122L106 -106L121 -93L138 -80L157 -65L176 -47L192 -25Z" fill="#fff" opacity=".22"/><path d="M179 0L181 24L176 47L166 69L152 88L136 104L119 119L101 132L82 142L62 149L41 152L20 152L0 148L-19 144L-37 139L-56 135L-75 131L-95 124L-113 113L-129 99L-140 81L-147 61L-150 40L-151 20L-152 0L-154 -20L-155 -42L-155 -64L-150 -87L-141 -108L-126 -126L-108 -140L-87 -150L-65 -157L-43 -160L-21 -162L-0 -160L21 -156L40 -147L56 -136L70 -122L83 -108L94 -94L107 -82L122 -70L139 -57L156 -42L170 -22Z" fill="#f0dca4"/><path d="M132 0L134 18L130 35L123 51L112 65L100 77L88 88L75 97L61 105L46 110L30 113L15 112L0 110L-14 107L-28 103L-41 100L-56 97L-70 92L-84 84L-95 73L-104 60L-109 45L-111 30L-112 15L-113 0L-114 -15L-115 -31L-114 -47L-111 -64L-104 -80L-93 -93L-80 -104L-64 -111L-48 -116L-32 -119L-16 -120L-0 -119L15 -115L29 -109L42 -100L52 -90L61 -80L70 -70L79 -61L90 -52L103 -43L115 -31L126 -17Z" fill="#86cc60"/>
+<path d="M-334 -211L-338 -193L-345 -176L-353 -160L-362 -145L-371 -130L-381 -116L-393 -103L-407 -92L-424 -86L-442 -84L-459 -86L-476 -89L-491 -93L-507 -96L-523 -98L-540 -100L-558 -104L-576 -111L-592 -122L-605 -136L-615 -153L-622 -172L-625 -191L-626 -211L-624 -231L-619 -249L-610 -266L-597 -281L-581 -291L-564 -299L-547 -304L-532 -309L-519 -314L-506 -322L-492 -331L-476 -339L-458 -345L-440 -347L-421 -343L-404 -335L-389 -324L-375 -312L-363 -298L-352 -282L-343 -266L-336 -248L-333 -230Z" fill="#fff" opacity=".22"/><path d="M-350 -211L-354 -195L-360 -180L-368 -166L-375 -153L-383 -140L-392 -127L-402 -115L-415 -106L-430 -100L-446 -98L-461 -100L-476 -103L-490 -107L-503 -110L-517 -111L-533 -113L-549 -116L-564 -123L-579 -132L-591 -145L-599 -160L-605 -176L-608 -194L-609 -211L-607 -228L-603 -245L-594 -260L-583 -273L-569 -282L-554 -289L-539 -293L-526 -297L-514 -303L-502 -309L-490 -317L-476 -325L-460 -330L-444 -331L-428 -328L-412 -321L-399 -311L-387 -300L-376 -288L-366 -274L-358 -260L-352 -244L-349 -228Z" fill="#f8e6b4"/><path d="M-383 -211L-386 -199L-390 -188L-396 -178L-401 -168L-407 -158L-414 -149L-422 -140L-431 -133L-442 -129L-454 -128L-465 -129L-476 -131L-486 -134L-496 -136L-507 -137L-518 -139L-530 -141L-541 -146L-552 -153L-561 -162L-567 -173L-571 -185L-574 -198L-574 -211L-573 -224L-570 -236L-564 -247L-555 -257L-545 -264L-534 -269L-523 -272L-513 -275L-504 -279L-496 -284L-486 -290L-476 -295L-464 -299L-452 -300L-440 -298L-429 -292L-419 -285L-410 -277L-402 -268L-395 -258L-389 -247L-384 -236L-382 -223Z" fill="#eedc9c"/>
+<path d="M568 -496L556 -472L541 -452L525 -434L511 -418L500 -401L489 -383L478 -363L464 -344L446 -327L425 -313L401 -303L376 -298L350 -296L323 -297L295 -302L270 -312L246 -327L228 -348L217 -374L211 -401L211 -428L212 -452L213 -475L212 -496L210 -518L209 -541L211 -564L218 -587L229 -608L246 -626L265 -641L285 -653L306 -664L328 -674L351 -683L376 -689L401 -690L427 -685L451 -676L473 -664L493 -649L512 -632L531 -615L548 -595L562 -573L571 -548L573 -522Z" fill="#fff" opacity=".22"/><path d="M546 -496L535 -475L522 -457L508 -441L496 -427L486 -412L476 -396L466 -378L454 -361L438 -346L419 -334L398 -326L376 -321L353 -319L329 -320L305 -324L282 -333L261 -347L245 -365L235 -388L230 -412L230 -435L231 -457L232 -477L231 -496L230 -515L228 -536L230 -557L236 -577L246 -595L261 -611L278 -624L296 -635L314 -645L334 -654L354 -661L376 -666L399 -667L421 -664L442 -656L462 -644L480 -631L497 -617L513 -601L528 -584L541 -564L549 -542L550 -519Z" fill="#d8c49c"/><path d="M501 -496L494 -480L484 -467L474 -456L465 -445L457 -434L450 -422L443 -409L434 -396L422 -385L408 -376L393 -370L376 -366L359 -365L341 -365L323 -369L306 -375L291 -385L279 -399L272 -416L268 -434L268 -451L269 -467L269 -482L269 -496L268 -510L267 -525L268 -541L272 -556L280 -570L291 -581L303 -591L317 -599L330 -606L345 -613L360 -618L376 -622L393 -623L409 -620L425 -614L439 -606L453 -596L465 -585L477 -574L489 -561L498 -547L504 -530L505 -513Z" fill="#5c9c58"/>
+<path d="M725 187L727 206L726 225L723 244L719 264L712 284L702 304L689 323L672 337L651 347L629 350L606 348L585 342L566 335L547 328L529 321L511 314L494 306L477 295L463 280L454 263L448 244L445 224L444 205L444 187L445 169L446 150L449 131L455 112L465 95L477 79L492 66L508 53L524 41L543 29L563 19L585 13L608 12L630 19L649 32L665 49L676 69L684 88L691 106L698 122L705 137L713 153L720 169Z" fill="#fff" opacity=".22"/><path d="M709 187L711 204L710 221L707 238L703 255L697 273L689 291L677 307L662 320L644 328L624 331L604 330L585 324L568 318L552 311L536 306L520 300L504 292L489 283L477 270L469 254L464 237L461 220L461 203L461 187L461 171L462 154L465 137L470 121L479 105L490 92L503 80L517 68L531 57L548 47L565 38L585 33L605 32L625 38L642 50L655 65L665 83L672 100L678 115L685 129L692 143L699 157L705 171Z" fill="#6c5a58"/><path d="M677 187L678 199L678 212L676 225L673 238L668 251L662 264L653 276L642 285L628 292L614 294L599 292L585 289L572 284L560 279L549 275L537 270L525 265L514 258L505 248L499 237L495 224L494 212L493 199L493 187L493 175L494 163L496 150L500 138L506 127L515 117L524 108L534 99L545 91L557 84L571 77L585 73L600 73L615 77L627 85L637 97L644 110L650 122L654 134L659 144L664 154L669 164L674 175Z" fill="#4c3e42"/>
+<path d="M-198 476L-199 496L-204 516L-211 535L-222 552L-236 567L-252 578L-268 588L-285 595L-301 603L-318 610L-335 617L-354 621L-373 622L-392 617L-409 608L-423 596L-436 583L-448 570L-461 558L-474 545L-488 532L-501 515L-511 497L-517 476L-517 455L-512 434L-504 414L-492 396L-479 380L-464 366L-447 354L-429 347L-409 344L-389 344L-371 348L-354 353L-338 357L-322 358L-305 358L-286 358L-266 361L-245 367L-228 379L-214 395L-205 414L-200 435L-198 455Z" fill="#fff" opacity=".22"/><path d="M-216 476L-217 494L-221 512L-227 528L-237 544L-249 556L-263 567L-278 575L-293 582L-307 588L-322 595L-338 601L-354 605L-371 605L-387 601L-403 593L-415 583L-427 571L-437 559L-448 548L-460 537L-473 525L-484 511L-493 494L-498 476L-498 457L-494 438L-486 421L-477 405L-465 391L-452 378L-437 368L-420 362L-403 359L-385 360L-369 363L-354 367L-340 370L-326 372L-311 372L-294 372L-276 374L-258 380L-242 390L-230 404L-222 421L-217 439L-216 458Z" fill="#e4d8f0"/><path d="M-252 476L-253 489L-256 502L-260 515L-267 526L-276 535L-287 543L-298 549L-309 554L-320 559L-330 564L-342 568L-354 571L-367 571L-379 568L-390 563L-400 555L-408 546L-416 538L-424 530L-433 521L-442 512L-451 502L-457 490L-461 476L-461 462L-458 448L-452 435L-445 424L-436 413L-426 404L-415 396L-403 391L-390 389L-377 390L-365 392L-354 395L-344 398L-333 399L-322 399L-309 399L-296 401L-283 405L-271 413L-262 423L-256 436L-253 449L-252 463Z" fill="#5a9a98"/>
+<path d="M417 592L413 614L406 634L397 654L387 672L374 689L359 703L342 714L323 721L303 726L285 729L266 731L248 733L229 735L209 736L190 732L171 725L156 712L143 697L133 680L125 663L117 646L108 629L99 612L90 592L85 571L85 548L90 527L101 507L115 490L131 475L149 463L168 454L188 447L208 444L229 445L248 450L266 458L281 467L296 476L311 483L328 488L347 493L367 501L386 512L402 528L413 548L417 570Z" fill="#fff" opacity=".22"/><path d="M398 592L394 611L388 629L380 647L371 663L360 678L346 690L331 700L314 707L297 710L280 713L264 715L248 717L231 719L214 719L197 716L180 709L166 699L155 685L147 670L139 655L132 640L124 625L116 609L109 592L104 573L104 553L108 534L118 517L130 502L145 489L161 478L177 470L195 464L213 461L231 462L248 466L264 473L278 482L291 489L304 495L319 500L335 505L353 511L370 521L384 536L394 553L398 572Z" fill="#ecc8a0"/><path d="M359 592L356 606L351 620L346 633L339 645L331 656L321 665L309 672L297 677L284 680L272 681L260 683L248 685L236 686L223 686L210 684L198 679L188 671L179 661L173 650L168 638L162 628L156 617L150 605L145 592L141 578L141 563L145 549L152 536L161 525L172 516L183 508L196 501L209 497L222 495L235 495L248 499L260 504L270 510L280 516L289 520L300 524L313 527L326 532L338 540L349 550L356 563L359 577Z" fill="#74b888"/>
+<path d="M57 -587L57 -566L55 -545L50 -524L40 -505L25 -490L6 -479L-13 -471L-32 -467L-50 -462L-67 -457L-84 -450L-102 -442L-122 -435L-144 -432L-166 -433L-187 -439L-207 -450L-226 -463L-242 -480L-256 -498L-267 -519L-273 -541L-274 -564L-269 -587L-259 -608L-245 -625L-231 -640L-218 -654L-208 -668L-198 -683L-189 -700L-177 -716L-162 -731L-143 -742L-123 -747L-102 -749L-81 -747L-60 -742L-40 -737L-20 -729L-0 -719L17 -706L32 -690L43 -670L50 -650L53 -629L56 -608Z" fill="#fff" opacity=".22"/><path d="M39 -587L39 -568L37 -550L32 -531L23 -515L10 -501L-6 -491L-23 -485L-40 -480L-56 -477L-71 -472L-86 -465L-102 -459L-120 -453L-139 -450L-158 -451L-178 -456L-195 -465L-211 -478L-226 -492L-238 -508L-248 -527L-253 -546L-254 -567L-250 -587L-241 -605L-229 -621L-216 -634L-205 -646L-195 -659L-187 -672L-179 -687L-168 -701L-155 -714L-139 -724L-121 -729L-102 -730L-83 -728L-65 -724L-47 -719L-29 -713L-12 -704L3 -692L16 -678L26 -661L32 -643L36 -624L38 -605Z" fill="#c8b890"/><path d="M2 -587L2 -573L1 -559L-3 -546L-9 -533L-19 -523L-31 -516L-44 -511L-56 -508L-68 -505L-79 -502L-90 -497L-102 -492L-115 -488L-129 -485L-144 -486L-158 -490L-171 -497L-183 -506L-193 -517L-203 -529L-210 -542L-214 -557L-215 -572L-211 -587L-205 -601L-196 -612L-187 -622L-178 -631L-171 -640L-165 -650L-159 -661L-151 -672L-141 -681L-129 -688L-116 -692L-102 -693L-88 -692L-75 -689L-61 -685L-48 -680L-36 -674L-24 -665L-14 -654L-7 -642L-3 -628L-0 -614L1 -601Z" fill="#7ca054"/>
+<path d="M-605 150L-607 167L-608 184L-609 202L-612 220L-618 239L-628 256L-641 272L-655 286L-672 299L-691 311L-712 320L-734 324L-757 323L-779 316L-798 303L-813 287L-825 269L-835 251L-844 235L-854 220L-865 204L-875 188L-882 169L-884 150L-883 130L-877 112L-868 94L-859 78L-849 62L-838 46L-825 31L-811 17L-794 6L-775 -2L-755 -6L-734 -7L-713 -6L-693 -4L-671 -1L-650 5L-630 15L-613 29L-601 48L-595 70L-595 92L-598 113L-602 133Z" fill="#fff" opacity=".22"/><path d="M-620 150L-622 165L-623 180L-624 196L-626 212L-632 228L-640 244L-651 258L-664 271L-679 282L-696 292L-714 300L-734 304L-754 303L-773 297L-790 286L-804 271L-815 255L-823 239L-832 225L-841 212L-850 198L-858 183L-865 167L-867 150L-866 133L-860 116L-853 101L-844 86L-835 72L-826 58L-815 45L-802 32L-787 22L-770 16L-752 12L-734 11L-716 12L-697 13L-679 16L-660 22L-642 30L-627 43L-617 60L-611 79L-611 99L-613 118L-617 135Z" fill="#dce4f0"/><path d="M-650 150L-651 161L-652 172L-652 184L-654 196L-658 208L-665 219L-673 230L-682 239L-694 248L-706 255L-719 261L-734 264L-749 264L-763 259L-776 250L-786 240L-794 228L-800 216L-806 206L-813 196L-820 186L-826 175L-831 163L-833 150L-831 137L-828 125L-822 114L-816 103L-809 92L-802 82L-794 72L-784 63L-773 56L-761 51L-747 48L-734 47L-721 48L-707 49L-693 51L-679 55L-666 61L-655 71L-647 83L-643 98L-643 112L-645 126L-647 139Z" fill="#f2f6ff"/>
+<path d="M934 -190L936 -166L931 -142L921 -120L906 -100L890 -83L873 -68L854 -55L835 -45L814 -37L793 -34L771 -35L751 -38L732 -43L713 -47L694 -52L674 -56L654 -63L635 -74L619 -89L607 -107L601 -128L597 -149L596 -170L595 -190L593 -211L592 -233L593 -256L597 -279L607 -301L622 -319L641 -334L662 -344L685 -350L707 -354L729 -356L751 -354L772 -350L791 -341L809 -329L823 -315L836 -300L847 -286L860 -274L876 -262L893 -249L910 -233L925 -213Z" fill="#fff" opacity=".22"/><path d="M913 -190L915 -168L911 -147L901 -128L888 -111L874 -96L859 -82L843 -71L825 -61L807 -55L788 -52L769 -53L751 -56L734 -60L717 -64L700 -67L683 -72L665 -78L648 -87L634 -100L624 -117L618 -135L615 -154L614 -172L613 -190L612 -208L610 -228L611 -248L615 -269L623 -288L637 -304L653 -317L672 -326L692 -332L712 -335L732 -336L751 -335L770 -331L787 -324L802 -313L815 -300L826 -287L836 -275L848 -264L861 -254L877 -242L892 -228L905 -210Z" fill="#f0dcb4"/><path d="M871 -190L872 -174L869 -158L862 -144L853 -131L842 -120L831 -110L819 -102L806 -95L792 -90L778 -88L764 -88L751 -90L738 -93L726 -96L713 -99L700 -102L687 -107L675 -114L665 -124L657 -136L652 -149L650 -163L650 -177L649 -190L648 -204L647 -218L647 -233L650 -248L657 -262L666 -275L679 -284L693 -291L708 -295L722 -297L737 -298L751 -298L765 -294L777 -289L789 -281L798 -272L806 -262L814 -253L823 -245L833 -237L844 -229L855 -218L865 -205Z" fill="#6cb454"/><path d="M-272 -640L-274 -618L-278 -597L-286 -576L-298 -558L-312 -542L-330 -530L-348 -520L-366 -511L-383 -503L-401 -495L-420 -488L-440 -484L-461 -483L-481 -488L-499 -497L-515 -510L-529 -525L-541 -539L-555 -552L-569 -565L-585 -580L-599 -597L-610 -618L-615 -640L-615 -663L-610 -686L-601 -707L-589 -726L-575 -744L-559 -759L-541 -771L-520 -779L-499 -783L-478 -782L-458 -778L-440 -773L-423 -769L-406 -767L-387 -767L-367 -767L-345 -764L-323 -757L-304 -744L-289 -727L-279 -707L-274 -685L-272 -662Z" fill="#fff" opacity=".22"/><path d="M-291 -640L-293 -621L-297 -602L-304 -584L-314 -567L-327 -553L-342 -542L-358 -534L-374 -526L-390 -519L-406 -512L-422 -506L-440 -502L-458 -501L-476 -505L-492 -514L-506 -525L-518 -538L-530 -550L-542 -562L-555 -574L-568 -587L-580 -602L-590 -620L-595 -640L-595 -660L-591 -680L-583 -699L-572 -716L-559 -732L-545 -745L-529 -756L-511 -763L-492 -766L-474 -765L-456 -762L-440 -757L-425 -754L-410 -752L-393 -752L-375 -752L-356 -750L-337 -743L-320 -732L-307 -717L-298 -699L-293 -679L-291 -660Z" fill="#f8d880"/><path d="M-330 -640L-331 -626L-334 -612L-339 -598L-347 -586L-356 -576L-368 -568L-380 -561L-391 -556L-403 -550L-415 -545L-427 -541L-440 -538L-454 -537L-467 -540L-479 -547L-489 -555L-498 -564L-506 -574L-515 -582L-525 -591L-535 -601L-544 -612L-551 -625L-555 -640L-555 -655L-552 -670L-546 -684L-538 -696L-528 -708L-518 -718L-506 -726L-493 -731L-479 -733L-465 -733L-452 -730L-440 -727L-429 -724L-418 -723L-406 -723L-392 -723L-378 -721L-363 -717L-351 -708L-341 -697L-335 -684L-331 -669L-330 -655Z" fill="#8a86f4"/></svg><div id="pins"></div></div></div>
+    <div class="tools"><div class="seg" role="group" aria-label="How much of the sea to show"><button id="near" aria-pressed="true">The ten islands</button><button id="far" aria-pressed="false">The whole sea</button></div></div></div>
+    <div class="about" aria-live="polite"><img id="isle-pic" src="media/isle-hearth.webp" alt=""><div><h3 id="isle-name">Hearth Isle</h3><p id="isle-text">Where you begin. There’s always a fire going, a round table for cards, Madam Tuppence’s stall, and a camper van that isn’t going anywhere.</p></div></div>
+  </div>
+</section>
+
+<section id="make" class="wrap">
+  <div class="duo flip">
+  <div><h2>Raise an island of your own</h2><p>Take a number, or tap any open water, and there’s land. Shape it yourself: cliffs, rivers, bridges, a wood, a house. Make somebody to live on it, and they move in the moment you’re done.</p><p>Then furnish it. There are fifty-four things to put out: visitors leave some, letters lead to others, and Tuppence sells the rest at her price. Make it home, and the game opens there and your friends land there.</p></div>
+  <img loading="lazy" src="media/make.webp" alt="A small island a player made, alone in open water, with a house, trees, a pond and a landing stage">
+  </div>
+  <div class="duo">
+  <video id="f-plot" muted loop playsinline preload="none" width="1120" height="630" poster="media/plot.webp" src="media/plot.mp4" aria-label="Pieces of islands are laid on a table and turned until they are one; then somebody stands on that island and looks round"></video>
+  <div><h2>Or lay it out on the plotting table</h2><p>Cut islands into pieces and put them together again: your own, your friends’, or ones the table makes up. Take a piece up, lay it, turn it, or shuffle the lot and see. When it looks like somewhere, raise it.</p><button class="snd" data-for="plot" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500Z" fill="currentColor"/><path d="M15.500 9.200a4 4 0 0 1 0 5.600M18.200 6.500a8 8 0 0 1 0 11"/></svg><span class="off">Play it with sound</span><span class="on">Turn the sound off</span></button></div>
+  </div>
+</section>
+
+<section id="friends" class="wrap">
+  <h2>Friends bring their islands with them</h2>
+  <figure class="film"><video id="f-onesea" muted loop playsinline preload="none" width="1120" height="630" poster="media/onesea.webp" src="media/onesea.mp4" aria-label="Two ships cross the sea side by side at sunset, and two friends stand by the lamps on an island one of them has made"></video><figcaption><div><p>When a friend comes over, the island they call home takes a place in your sea, with what they’ve put out on it, and yours takes one in theirs. It stays when they’ve gone, so you can sail there on a quiet evening and look at their curtains.</p><p>Start a fleet, and all of you share one chart: everybody’s home lies on the same number for everybody.</p></div><button class="snd" data-for="onesea" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500Z" fill="currentColor"/><path d="M15.500 9.200a4 4 0 0 1 0 5.600M18.200 6.500a8 8 0 0 1 0 11"/></svg><span class="off">Play it with sound</span><span class="on">Turn the sound off</span></button></figcaption></figure>
+  <div class="duo">
+  <img loading="lazy" src="media/visit.webp" alt="A friend has just arrived on Hearth Isle in the evening and is waving by the fire">
+  <div><h2>Send a link, and they’re over</h2><p>Press Visit and you get a link. Whoever opens it walks up your dock. Up to three friends at once can fish, play cards, ride in your boat, battle your critters and swap them one for one.</p><p>Nobody needs an account. Your browsers talk straight to each other, so there’s no server of ours in between.</p><p class="fine">Keep the game in front while they’re there: your isles stand still when you look away. Some strict home networks won’t let two browsers meet.</p></div>
+  </div>
+</section>
+
+<section id="do" class="wrap">
+  <h2>There’s music out at sea</h2>
+  <figure class="film"><video id="f-sail" muted loop playsinline preload="none" width="1120" height="630" poster="media/sail.webp" src="media/sail.mp4" aria-label="A ship under full sail crosses the open sea at sunset, and an island with a glowing volcano comes nearer"></video><figcaption><div><p>It sets in as you leave the shore, grows with your speed, and turns when land comes into sight. Nights are quieter. Rain brings a storm into it, and coming home has a tune of its own.</p><p>There’s a rowboat, a sloop and a brigantine, and room for three to come along.</p></div><button class="snd" data-for="sail" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500Z" fill="currentColor"/><path d="M15.500 9.200a4 4 0 0 1 0 5.600M18.200 6.500a8 8 0 0 1 0 11"/></svg><span class="off">Hear it</span><span class="on">Turn the sound off</span></button></figcaption></figure>
+  <div class="does">
+    <article><img loading="lazy" src="media/critters.webp" alt="A stag beetle and a woodlouse square up on a checked tablecloth, with somebody large looking on behind the salt"><h3>Keep critters</h3><p>Choose your first at the picnic table, then look for sparkles near the ground. Feed them, find out what each likes best, and battle on a checked tablecloth.</p></article>
+    <article><video id="f-city" controls playsinline preload="none" width="1120" height="630" poster="media/city.webp" src="media/city.mp4" aria-label="Two friends in a neon city at night fight side by side against a vending machine as large as a house"></video><h3>Step into the arcade machine</h3><p>It stands on Loose End, and there’s a whole city in it. Go alone, or take your friends in and fight the same enormous vending machine.</p></article>
+    <article><img loading="lazy" src="media/dive.webp" alt="Swimming down to an open treasure chest among seaweed and coral"><h3>Dive</h3><p>Wade out until the beach falls away. A chest lies off every island, and in a few hours there will be others.</p></article>
+    <article><img loading="lazy" src="media/cards.webp" alt="A hand of twenty-one at the round table, with a bird in a green coat dealing"><h3>Play cards</h3><p>Twenty-one with the Duke, for shells you picked up on the beach. If you run out, there are more on the beach.</p></article>
+  </div>
+  <div class="rest"><h3>And when you’ve done that</h3><ul><li>Catch thirty-three kinds of fish. One is a boot.</li><li>Cook twelve dishes from fish and whatever falls out of the trees.</li><li>Fly the dragon through a course of rings, against the clock.</li><li>Row against the others off Hearth Isle, to the beat of a drum.</li><li>Surf one long wave round Palm Cay.</li><li>Lose to a raven at chess, on a board you walk about on.</li><li>Shoot at targets in Pinewood, with a deer who’s better at it.</li><li>Take a sledge down Cold Comfort and into ten penguins.</li><li>Run errands for whoever has a sign over their head.</li><li>Follow a letter and dig where it says.</li><li>Play hide and seek. They giggle.</li><li>Learn the tune by the fire.</li><li>Take photographs, and keep them in the album.</li><li>Come at midwinter for the snow, and a present a day.</li></ul></div>
+</section>
+
+<section id="who" class="wrap">
+  <h2>They live here. You can be one of them.</h2>
+  <p class="intro">Play as any of them, or somebody you’ve made yourself. Except the Duke. Only the Duke is the Duke.</p>
+  <ul class="folk" id="folk" tabindex="0" aria-label="Who lives on the isles"></ul>
+</section>
+
+<section id="know" class="wrap">
+  <h2>Before you play</h2>
+  <dl class="know">
+    <div><dt>It’s free</dt><dd>No account, nothing to buy, no adverts.</dd></div>
+    <div><dt>It runs in a browser</dt><dd>On a computer, tablet or phone, with keys and mouse, a trackpad, your thumbs or a controller. It’s drawn in 3D, so older devices may struggle.</dd></div>
+    <div><dt>Your game stays with you</dt><dd>It’s saved in your browser and nowhere else. Clear the browser’s data and it’s gone, so save it to a file now and then, in Settings.</dd></div>
+    <div><dt>You can install it</dt><dd>Settings has a button for that where the browser allows it. Once it’s there it plays without a connection.</dd></div>
+    <div><dt>You played before we moved?</dt><dd>Open the game here in the same browser you played in at myrgic.com/isles, and your isles come along. If you had it as an app, install it again from here.</dd></div>
+    <div><dt>It’s an alpha</dt><dd>New things arrive often, and now and then something breaks. If friends can’t get over to you, everybody should reload the page.</dd></div>
+    <div><dt>There are weeds</dt><dd>On High Tide you can grow weeds and smoke them.</dd></div>
+    <div><dt>One device, several players</dt><dd>Keep up to twelve isles side by side, each a game of its own with its own people and its own link for friends.</dd></div>
+    <div><dt>You can load what others make</dt><dd>A pack is one file of islands, characters, fish or critters. It holds data and never code, and friends who visit get yours for as long as they stay.</dd></div>
+    <div><dt>An AI agent can join in</dt><dd>Only if you give it a code. Then it thinks for Cog or somebody you’ve made: it talks, catches critters and sits down at the card table.</dd></div>
+  </dl>
+</section>
+</main>
+<div class="floor"><img loading="lazy" src="media/dive.webp" alt=""><div class="wrap"><h2>That’s the bottom. Come up and play.</h2><a class="play" href="play/">Play now</a></div></div>
+<footer><div class="wrap"><p>Myrgic Isles is made at Myrgic Labs.</p><a href="https://myrgic.com/">myrgic.com</a><a href="https://github.com/myrgic">GitHub</a></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+// ---- what changes from one release to the next is here and in the text above
+const ISLES=[ // id, name, where on the chart (as in the game), what is there
+ ["hearth","Hearth Isle",0,0,"Where you begin. There’s always a fire going, a round table for cards, Madam Tuppence’s stall, and a camper van that isn’t going anywhere."],
+ ["palm","Palm Cay",-476,-211,"Palms, towels, a sandcastle and a wreck. There’s gold on it. It’s glued down."],
+ ["pine","Pinewood",376,-496,"As high as the pines go. Somebody has pitched a tent in there, with a lamp in it."],
+ ["ember","Ember Rock",585,187,"A volcano, still busy. The dragon sleeps on the warm side."],
+ ["lantern","Lantern Reef",-354,476,"Crystals and mushrooms that light up after dark. Come at night."],
+ ["loose","Loose End",248,592,"Wingnut’s workshop and a windmill, always nearly done. Cog lives here too, and keeps count. There’s an arcade machine by the mill."],
+ ["marsh","Soggy Bottom",-102,-587,"Pools you cross on lily pads, a hut on legs, and fireflies by the hundred."],
+ ["frost","Cold Comfort",-734,150,"Winter, all year. Ice to slide on, an igloo, a warm spring, and a yeti who makes tea."],
+ ["high","High Tide",751,-190,"Mossy’s island, where weeds are grown, dried in the shed and sat down with. Mind the big lamp."],
+ ["gold","Thunderhead",-440,-640,"Pink trees, a stage, and a storm cloud that won’t leave. Storm lives under it, and has lost eight memories you might come across."]];
+const FOLK=[
+ ["vroku","Vroku","“I keep hearing a bass line in the waves.”"],
+ ["rince","Rince","“You can walk about on the lava. Your shoes can’t.”"],
+ ["slowbrow","Slowbrow","“I’m not asleep, I’m loading.”"],
+ ["bobobson","Bobobson","“BOBOBSON LIVE IN VAN. VAN GOOD. VAN NO ASK QUESTION.”"],
+ ["duke","The Duke","“My cane is purely decorative. As am I.”"],
+ ["wingnut","Wingnut","“If it wobbles, that’s a feature. If it falls off, that’s a boat.”"],
+ ["cog","Cog","“I keep a list of everything nice that happens here. It’s a long list.”"]];
+// the news is the game's own: what the version that lies at play/ has under What's new, its release first
+const day=d=>new Date(d).toLocaleDateString("en",{day:"numeric",month:"long"});
+const news=async()=>{const get=async f=>{const r=await fetch("play/pack/"+f,{cache:"no-cache"});if(!r.ok)throw r.status;return r.json()},[P,N]=await Promise.all([get("pack.json"),get("text/news.json")]);
+  $("ver").textContent=P.version;const L=N.data,top=L.find(n=>n.release===P.version)||L[0],six=[top,...L.filter(n=>n!==top&&(n.media||[]).length)].slice(0,5);
+  $("items").replaceChildren(...six.map(n=>{const li=document.createElement("li"),b=document.createElement("div"),el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e},m=(n.media||[])[0],pic=m&&(m.poster||(m.kind==="image"?m.src:""));
+    if(pic){const i=document.createElement("img");i.loading="lazy";i.alt=m.alt||"";i.src="play/pack/"+pic;li.append(i)}
+    const t=el("time",day(n.date));t.dateTime=n.date;b.append(t,el("h3",n.title),el("p",(n.text||[]).join(" ")));li.append(b);return li}))};
+news().catch(()=>$("news").remove());
+
+// ---- the harbour at the hour it is for whoever looks (the game's own hours)
+const d=new Date(),now=d.getHours()+d.getMinutes()/60,hour=now<5.5||now>=21.5?"night":now<7.5||now>=19.5?"dusk":now>=17?"eve":"day";
+const segs=[...document.querySelectorAll(".hours button")];
+const light=h=>{$("view").src="media/hero-"+h+".webp";$("tall").srcset="media/tall-"+h+".webp";for(const b of segs)b.setAttribute("aria-pressed",b.dataset.h===h)};
+light(hour);for(const b of segs)b.onclick=()=>light(b.dataset.h);
+
+// ---- the chart
+// the numbered places: a spiral on a grid of hexagons, as packs/isles/chart.js lays them (rings three and four, 420 apart)
+const PLACES=[];for(const k of [3,4])for(let j=0;j<6*k;j++){const a=Math.floor(j/k),t=j%k+1,c=q=>[Math.cos(q*Math.PI/3),Math.sin(q*Math.PI/3)],[p,q]=[c(a),c(a+1)];PLACES.push([(p[0]*(k-t)+q[0]*t)*420,(p[1]*(k-t)+q[1]*t)*420])}
+const at=(x,z)=>`left:${(x+1000)/20}%;top:${(z+860)/17.4}%`;
+const LAND='<svg viewBox="-60 -60 120 120" aria-hidden="true"><path d="M50 2Q52 30 26 42T-20 46T-50 14T-38-32T8-48T50 2Z" fill="#fff" opacity=".3"/><path d="M42 2Q44 25 22 35T-17 38T-42 12T-32-27T7-40T42 2Z" fill="#f0dca4"/><path d="M31 1Q32 18 15 26T-13 28T-31 8T-23-20T6-30T31 1Z" fill="#86cc60"/><path d="M-10-6L2-16L14-6V8H-10Z" fill="#c9793f"/><path d="M-14-5L2-19L18-5Z" fill="#e0532f"/></svg>';
+$("pins").innerHTML=ISLES.map(([id,n,x,z])=>`<button class="pin" id="pin-${id}" aria-pressed="${id==="hearth"}" style="${at(x,z)}"><span>${n}</span></button>`).join("")+PLACES.map(([x,z],i)=>`<button class="no" id="no-${i+1}" aria-label="Place ${i+1}" aria-pressed="false" style="${at(x,z)}">${LAND}<b><i>${i+1}</i></b></button>`).join("");
+const pins=[...document.querySelectorAll("#pins button")];
+const tell=(b,pic,name,text)=>{$("isle-pic").src="media/"+pic+".webp";$("isle-name").textContent=name;$("isle-text").textContent=text;for(const p of pins)p.setAttribute("aria-pressed",p===b)};
+for(const [id,n,,,t] of ISLES)$("pin-"+id).onclick=e=>tell(e.currentTarget,"isle-"+id,n,t);
+PLACES.forEach((_,i)=>$("no-"+(i+1)).onclick=e=>tell(e.currentTarget,"make","Number "+(i+1),"Open water, until you say otherwise. An island you raise takes the first number that’s free, or the one you tap. Your friends’ homes take the others."));
+const sea=far=>{$("sea").classList.toggle("far",far);$("near").setAttribute("aria-pressed",!far);$("far").setAttribute("aria-pressed",far);if(far)$("no-1").click();else $("pin-hearth").click()};
+$("near").onclick=()=>sea(false);$("far").onclick=()=>sea(true);
+
+$("folk").innerHTML=FOLK.map(([id,n,q])=>`<li><img loading="lazy" src="media/who-${id}.webp" alt="${n}"><h3>${n}</h3><p>${q}</p></li>`).join("");
+
+
+// ---- films run without sound while they are in sight, and not by themselves for whoever has asked for less motion or less data. Sound is only ever switched on by hand, for one at a time, from the beginning
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches||(navigator.connection&&navigator.connection.saveData),films=[...document.querySelectorAll("video[loop]")];
+const sound=(v,on)=>{const b=document.querySelector(`[data-for="${v.id.slice(2)}"]`);v.muted=!on;v.loop=!on;b.setAttribute("aria-pressed",on)};
+if(calm){document.body.classList.add("calm");for(const v of films){v.controls=true;v.muted=false;v.loop=false}}
+else{
+ const seen=new IntersectionObserver(L=>{for(const e of L)if(e.isIntersecting)e.target.play().catch(()=>{});else{e.target.pause();sound(e.target,false)}},{threshold:.25});
+ for(const v of films){seen.observe(v);v.onended=()=>{sound(v,false);v.play().catch(()=>{})}}
+ for(const b of document.querySelectorAll(".snd"))b.onclick=()=>{const v=$("f-"+b.dataset.for),on=v.muted;for(const w of films)if(w!==v&&!w.muted)sound(w,false);sound(v,on);if(on)v.currentTime=0;v.play().catch(()=>{})};
+}
+}
+</script>
 </body>
 </html>
